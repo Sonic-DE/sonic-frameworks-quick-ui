@@ -74,6 +74,7 @@ kirigami_add_tests(
     tst_theme.qml
     tst_titleSubtitleWithActions.qml
     tst_toolsarea.qml
+    tst_iconTitleSubtitleWithActions.qml
 
     mobile/tst_pagerow.qml
 
