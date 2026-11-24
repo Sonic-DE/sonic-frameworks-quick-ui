@@ -6,6 +6,7 @@
 
 import QtQuick
 import QtQuick.Controls as QQC2
+import QtQuick.Effects
 import QtQuick.Templates as T
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.controls as Controls
@@ -224,13 +225,70 @@ QQC2.ApplicationWindow {
     LayoutMirroring.enabled: Application.layoutDirection === Qt.RightToLeft
     LayoutMirroring.childrenInherit: true
 
-    // A translucent tools area shows what is behind the window: the window colour is then
-    // painted everywhere but there.
+    // The style decides the window colour and background. While the tools area is translucent
+    // the window itself is transparent and the style's background, gradients included, keeps its
+    // colours but takes on the tools area's alpha where the tools area is; everywhere else it
+    // stays opaque. A style without a window background gets the window colour everywhere but
+    // the tools area.
     readonly property bool __translucentToolsArea: Platform.Theme.toolsArea.active && Platform.Theme.toolsArea.translucent
-    color: __translucentToolsArea ? "transparent" : Platform.Theme.backgroundColor
-    background: Platform.ToolsAreaWindowBackground {
+    Binding {
+        target: root
+        property: "color"
+        value: "transparent"
+        when: root.__translucentToolsArea
+    }
+    readonly property Item __toolsAreaBackground: Item {
+        id: toolsAreaBackground
+
+        readonly property bool styled: root.background !== null
+
+        parent: root.contentItem.parent
+        anchors.fill: parent
+        z: -1
         visible: root.__translucentToolsArea
-        color: Platform.Theme.backgroundColor
+
+        Platform.ToolsAreaWindowBackground {
+            anchors.fill: parent
+            visible: !toolsAreaBackground.styled
+            color: Platform.Theme.backgroundColor
+        }
+
+        // The style's background, hidden in place and drawn twice below.
+        ShaderEffectSource {
+            id: styleBackground
+            anchors.fill: parent
+            visible: false
+            sourceItem: root.__translucentToolsArea ? root.background : null
+            hideSource: true
+        }
+        // Opaque everywhere but the tools area.
+        Platform.ToolsAreaWindowBackground {
+            id: outsideToolsArea
+            anchors.fill: parent
+            color: "white"
+        }
+        ShaderEffectSource {
+            id: outsideToolsAreaMask
+            anchors.fill: parent
+            visible: false
+            sourceItem: outsideToolsArea
+            hideSource: true
+        }
+        // The whole background at the tools area's alpha...
+        MultiEffect {
+            anchors.fill: parent
+            visible: toolsAreaBackground.styled
+            source: styleBackground
+            opacity: Platform.Theme.toolsArea.backgroundColor.a
+        }
+        // ...and opaque on top of it everywhere but the tools area.
+        MultiEffect {
+            anchors.fill: parent
+            visible: toolsAreaBackground.styled
+            source: styleBackground
+            maskEnabled: true
+            maskSource: outsideToolsAreaMask
+        }
     }
 
     P.PassiveNotificationsManager {

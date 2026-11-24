@@ -79,16 +79,30 @@ TestCase {
 
     function test_applicationWindowColor() {
         const window = createTemporaryObject(applicationWindowComponent, testCase);
-        verify(window.color.a > 0);
-        verify(!window.background.visible);
+        // The style's colour and background, untouched.
+        const styleColor = window.color;
+        const styleBackground = window.background;
+        const styleBackgroundVisible = styleBackground ? styleBackground.visible : false;
+        verify(!window.__toolsAreaBackground.visible);
+
+        // Translucent tools area: the window is transparent and keeps the style's background,
+        // drawn with the tools area's alpha; a style without one gets the plain one.
         ToolsAreaControl.set(true, Qt.rgba(0, 0, 1, 0.5), Qt.rgba(0, 0, 1, 0.5), "#010203", true, true, true);
         compare(window.color.a, 0);
-        verify(window.background.visible);
-        compare(window.background.color, window.Kirigami.Theme.backgroundColor);
-        // Opaque tools area: an ordinary window again.
+        compare(window.background, styleBackground);
+        verify(window.__toolsAreaBackground.visible);
+        compare(window.__toolsAreaBackground.styled, !!styleBackground);
+        if (styleBackground) {
+            compare(styleBackground.visible, styleBackgroundVisible);
+        }
+
+        // Opaque tools area: the style's colour and background again.
         ToolsAreaControl.set(true, "blue", "blue", "#010203", true, true, false);
-        verify(window.color.a > 0);
-        verify(!window.background.visible);
+        compare(window.color, styleColor);
+        verify(!window.__toolsAreaBackground.visible);
+        if (styleBackground) {
+            compare(styleBackground.visible, styleBackgroundVisible);
+        }
     }
 
     function separatorOf(bar) {
