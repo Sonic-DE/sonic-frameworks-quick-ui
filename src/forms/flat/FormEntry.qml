@@ -95,6 +95,7 @@ FT.FormEntry {
             top: parent.top
             bottom: parent.bottom
             leftMargin: !mainLayout.formLayout || mainLayout.formLayout.__collapsed || root.fullWidth || !formGroup ? 0 : formGroup.__assignedWidthForLabels + Platform.Units.largeSpacing * 2
+            rightMargin: 0
         }
 
         spacing: Platform.Units.smallSpacing
