@@ -11,7 +11,6 @@ Sonic Frameworks Quick UI is the toolkit behind modern, adaptable SonicDE apps t
 ## 6.31.0 (2026-10-20)
 
 - Settings forms no longer force a minimum width and line up neatly without stray gaps, so they fit narrow windows better.
-- Behind the scenes: version number updated for this release.
 
 ## 6.30.0 (2026-09-12)
 
