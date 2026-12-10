@@ -32,8 +32,9 @@ QQC2.ToolButton {
     }
 
     property Component menuComponent: ActionsMenu {
-        x: control.position === QQC2.ToolBar.Footer ? parent.width - width : 0
-        y: control.position === QQC2.ToolBar.Footer ? -height : 0
+        // control is null if the button is destroyed while the menu is incubating
+        x: control?.position === QQC2.ToolBar.Footer ? parent.width - width : 0
+        y: control?.position === QQC2.ToolBar.Footer ? -height : 0
         submenuComponent: ActionsMenu { }
     }
 
@@ -55,8 +56,14 @@ QQC2.ToolButton {
                 const incubator = menuComponent.incubateObject(control, { actions: menuActions })
                 if (incubator.status !== Component.Ready) {
                     incubator.onStatusChanged = status => {
-                        if (status === Component.Ready) {
+                        if (status !== Component.Ready) {
+                            return
+                        }
+                        // The button can be destroyed while its menu is incubating
+                        if (control) {
                             setupIncubatedMenu(incubator.object)
+                        } else {
+                            incubator.object.destroy()
                         }
                     }
                 } else {
