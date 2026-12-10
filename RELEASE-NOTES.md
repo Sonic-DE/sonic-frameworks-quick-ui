@@ -2,6 +2,10 @@
 
 Sonic Frameworks Quick UI is the toolkit behind modern, adaptable SonicDE apps that look great on any screen size.
 
+## Unreleased
+
+- Behind the scenes: closing a page while its toolbar menus are still loading no longer writes errors to the log.
+
 ## 6.31.0.2 (2026-11-10)
 
 - App toolbars at the top of a window can now blend with the title bar, see-through and blurred when the theme asks for it, updating as soon as the setting changes. Themes that don't use this look the same as before.

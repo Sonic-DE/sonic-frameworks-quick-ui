@@ -243,7 +243,8 @@ ColumnLayout {
 
     Component.onCompleted: _announce();
     onVisibleChanged: {
-        _announce();
+        // Also emitted during destruction, when _announce() no longer exists
+        root._announce?.();
     }
     function _announce()
     {
