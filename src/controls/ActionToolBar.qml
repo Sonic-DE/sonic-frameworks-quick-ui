@@ -233,7 +233,7 @@ QQC2.Control {
                     Binding {
                         target: actionsMenu.parentItem
                         property: "autoExclusive"
-                        value: (action as KC.Action)?.autoExclusive ?? false
+                        value: (actionsMenu.parentAction as KC.Action)?.autoExclusive ?? false
                         restoreMode: Binding.RestoreBinding
                     }
                 }
