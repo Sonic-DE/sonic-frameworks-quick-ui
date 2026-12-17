@@ -74,6 +74,12 @@ TestCase {
         compare(mainWindow.pageStack.depth, 0)
     }
 
+    function test_pagesAreCreatedInScene() {
+        failOnWarning(/not placed in the graphics scene/)
+        mainWindow.pageStack.push(randomPage)
+        compare(mainWindow.pageStack.depth, 1)
+    }
+
     function test_goBack() {
         compare(mainWindow.pageStack.depth, 0)
         compare(mainWindow.pageStack.currentIndex, -1)

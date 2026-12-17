@@ -4,7 +4,7 @@ Sonic Frameworks Quick UI is the toolkit behind modern, adaptable SonicDE apps t
 
 ## Unreleased
 
-- Behind the scenes: closing a page while its toolbar menus are still loading no longer writes errors to the log, and submenus in a toolbar's overflow menu follow their action's exclusive setting.
+- Behind the scenes: opening a page, or closing one while its toolbar menus are still loading, no longer writes errors to the log, and submenus in a toolbar's overflow menu follow their action's exclusive setting.
 
 ## 6.31.0.2 (2026-11-10)
 

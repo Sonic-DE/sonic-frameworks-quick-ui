@@ -864,7 +864,8 @@ QT.Control {
         source: Qt.resolvedUrl("private/globaltoolbar/PageRowGlobalToolBarUI.qml");
     }
 
-    QtObject {
+    // An Item, so that pages are created inside the scene
+    Item {
         id: pagesLogic
         readonly property var componentCache: new Array()
 
@@ -991,6 +992,8 @@ QT.Control {
                 if (pageComp.status === Component.Error) {
                     throw new Error("Error while loading page: " + pageComp.errorString());
                 }
+                // ColumnView only deletes removed pages that had no visual parent when they were inserted
+                page.parent = null;
             } else {
                 // copy properties to the page
                 for (const prop in properties) {
