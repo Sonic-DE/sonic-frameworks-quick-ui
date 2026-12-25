@@ -35,7 +35,6 @@ TestCase {
                             id: fractionalSizeItem
                             Layout.minimumWidth: 160.375
                             implicitHeight: 17.001
-                            Layout.fillWidth: true
                         }
                     }
                 }
@@ -84,8 +83,8 @@ TestCase {
         let window = createTemporaryObject(fractionalSizeRoundingComponent);
         let item = window.item;
         window.show();
-        tryVerify(() => {return item.width >= item.implicitWidth}, 1000, "implicit width should not be rounded down");
-        fuzzyCompare(item.width, item.implicitWidth, 1);
+        tryVerify(() => {return item.width >= item.Layout.minimumWidth}, 1000, "minimum width should not be rounded down");
+        fuzzyCompare(item.width, item.Layout.minimumWidth, 1);
 
         window.close();
     }
